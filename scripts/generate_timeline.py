@@ -141,7 +141,7 @@ def build_sample_calendar() -> list[list[dict]]:
     - Steady low-to-mid green across October & November
     - Denser, brighter green dots throughout December (SproutUp + Matchday sprint)
     """
-    rng = random.Random(2026)
+    rng = random.Random(2028)
     start = dt.date(2026, 6, 28)  # Sunday aligned with start of July
     end = dt.date(2026, 12, 27)
 
@@ -283,7 +283,7 @@ def render_svg(weeks: list[list[dict]], is_sample: bool = False) -> str:
     end_date = all_days[-1]["date"]
 
     width = 960
-    height = 510
+    height = 568
     pad_x = 46
     grid_w = width - 2 * pad_x
     num_weeks = len(weeks)
@@ -333,7 +333,7 @@ def render_svg(weeks: list[list[dict]], is_sample: bool = False) -> str:
             seen_months.add(mk)
             m_name = rep_day.strftime("%b")
             month_labels.append(
-                f'<text x="{x:.1f}" y="{grid_top + 7 * (cell + gap) + 16:.1f}" '
+                f'<text x="{x:.1f}" y="{grid_top + 7 * (cell + gap) + 18:.1f}" '
                 f'fill="#8b949e" font-size="11.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">{m_name}</text>'
             )
         for d in w:
@@ -449,16 +449,16 @@ def render_svg(weeks: list[list[dict]], is_sample: bool = False) -> str:
   {"".join(month_labels)}
 
   <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5">
-    <text x="34" y="{height - 16}" fill="#8b949e">{caption_prefix}{date_range_label}</text>
+    <text x="34" y="{height - 18}" fill="#8b949e">{caption_prefix}{date_range_label}</text>
 
-    <circle cx="{width - 310}" cy="{height - 20}" r="4" fill="#58a6ff"/>
-    <text x="{width - 300}" y="{height - 16}" fill="#8b949e">App Store</text>
+    <circle cx="{width - 310}" cy="{height - 22}" r="4" fill="#58a6ff"/>
+    <text x="{width - 300}" y="{height - 18}" fill="#8b949e">App Store</text>
 
-    <circle cx="{width - 224}" cy="{height - 20}" r="4" fill="#d29922"/>
-    <text x="{width - 214}" y="{height - 16}" fill="#8b949e">Open source</text>
+    <circle cx="{width - 224}" cy="{height - 22}" r="4" fill="#d29922"/>
+    <text x="{width - 214}" y="{height - 18}" fill="#8b949e">Open source</text>
 
-    <circle cx="{width - 130}" cy="{height - 20}" r="4" fill="#3fb950"/>
-    <text x="{width - 120}" y="{height - 16}" fill="#8b949e">Milestone</text>
+    <circle cx="{width - 130}" cy="{height - 22}" r="4" fill="#3fb950"/>
+    <text x="{width - 120}" y="{height - 18}" fill="#8b949e">Milestone</text>
   </g>
 </svg>
 """

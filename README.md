@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/timeline.svg" alt="12-month contribution and shipping timeline" width="100%">
+  <img src="assets/timeline.svg?v=2" alt="12-month contribution and shipping timeline" width="100%">
 </p>
 
 # Sahil Prasad
