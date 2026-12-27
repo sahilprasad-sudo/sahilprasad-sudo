@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Generate a dark GitHub-profile contribution & shipping timeline SVG
-modeled on weskcode/weskcode, highlighting Matchday and SproutUp.
+modeled on weskcode/weskcode, highlighting SproutUp versions,
+Matchday versions, and open source contributions.
 
 Usage:
   GITHUB_TOKEN=... GITHUB_USERNAME=sahilprasad-sudo python3 scripts/generate_timeline.py
@@ -23,13 +24,20 @@ USERNAME = os.environ.get("GITHUB_USERNAME", "sahilprasad-sudo")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 OUT_PATH = Path(__file__).resolve().parent.parent / "assets" / "timeline.svg"
 
-# Customize your milestones here: (YYYY-MM-DD, label, kind, row_level)
-# kind: "app" (blue dot, App Store) | "milestone" (green dot, project milestone)
-# row_level: 1 (high), 2 (mid), 3 (low) to avoid overlapping labels
+# Earlier milestone pinned at the left edge with a "←" arrow (like weskcode's timeline)
+# Tuple: (label, kind)  kind: "app" | "milestone" | "oss"
+LEFT_EDGE_MILESTONE = ("← firefox-ios #25832 (opened Apr 2025 · open)", "oss")
+
+# In-window milestones: (YYYY-MM-DD, label, kind, row_level, anchor_override)
+# kind: "app" (blue dot, App Store) | "milestone" (green dot) | "oss" (amber dot)
+# row_level: 1 (highest) .. 4 (lowest)
+# anchor_override: "start" | "end" | "auto"
 MILESTONES = [
-    ("2026-08-15", "SproutUp", "app", 2),
-    ("2026-10-10", "sahilprasad.in", "milestone", 3),
-    ("2026-12-26", "Matchday v1.0", "app", 1),
+    ("2026-10-10", "sahilprasad.in", "milestone", 2, "end"),
+    ("2026-12-01", "SproutUp init", "milestone", 4, "end"),
+    ("2026-12-15", "SproutUp v1.0", "app", 1, "end"),
+    ("2026-12-26", "Matchday v1.0", "app", 2, "end"),
+    ("2026-12-27", "Matchday v1.1 (Ask AI)", "app", 3, "end"),
 ]
 
 APP_COUNT_LABEL = "2 apps"
@@ -68,6 +76,12 @@ LEVEL_MAP = {
     "SECOND_QUARTILE": 2,
     "THIRD_QUARTILE": 3,
     "FOURTH_QUARTILE": 4,
+}
+
+KIND_STYLE = {
+    "app": ("#58a6ff", "#79c0ff"),
+    "milestone": ("#3fb950", "#e6edf3"),
+    "oss": ("#d29922", "#e3b341"),
 }
 
 
@@ -202,18 +216,18 @@ def render_svg(weeks: list[list[dict]], is_sample: bool = False) -> str:
     end_date = all_days[-1]["date"]
 
     width = 960
-    height = 460
+    height = 480
     pad_x = 34
     grid_w = width - 2 * pad_x
     num_weeks = len(weeks)
     gap = 4
     cell = (grid_w - gap * (num_weeks - 1)) / num_weeks
-    grid_top = 296
+    grid_top = 316
 
     weekly_totals = [sum(d["count"] for d in w) for w in weeks]
     max_w = max(weekly_totals) if weekly_totals and max(weekly_totals) > 0 else 1
-    chart_bottom = 276
-    chart_top_max = 175
+    chart_bottom = 296
+    chart_top_max = 195
 
     pts: list[tuple[float, float]] = []
     date_to_xy: dict[dt.date, tuple[float, float]] = {}
@@ -251,37 +265,65 @@ def render_svg(weeks: list[list[dict]], is_sample: bool = False) -> str:
                 f'rx="2.6" fill="{color}"/>'
             )
 
-    level_y = {1: 112, 2: 146, 3: 180}
     milestone_els = []
-    for date_str, label, kind, lvl in MILESTONES:
+
+    # Left-edge open source milestone (opened prior to 12-month window)
+    if LEFT_EDGE_MILESTONE:
+        lbl, kind = LEFT_EDGE_MILESTONE
+        pin_color, text_color = KIND_STYLE[kind]
+        mx, my = pts[0]
+        ly = 108
+        milestone_els.append(
+            f'<line x1="{mx:.1f}" y1="{my:.1f}" x2="{mx:.1f}" y2="{ly + 8:.1f}" '
+            f'stroke="{pin_color}" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.82"/>'
+        )
+        milestone_els.append(
+            f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="4.2" fill="{pin_color}" stroke="#0d1117" stroke-width="1.8"/>'
+        )
+        milestone_els.append(
+            f'<rect x="{mx + 6:.1f}" y="{ly - 9:.1f}" width="11" height="11" rx="2.5" fill="{pin_color}" opacity="0.92"/>'
+        )
+        milestone_els.append(
+            f'<text x="{mx + 22:.1f}" y="{ly + 1:.1f}" text-anchor="start" '
+            f'fill="{text_color}" font-size="12" font-weight="600" '
+            f'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">{html.escape(lbl)}</text>'
+        )
+
+    level_y = {1: 108, 2: 136, 3: 164, 4: 192}
+    for date_str, label, kind, lvl, anchor_pref in MILESTONES:
         m_date = dt.date.fromisoformat(date_str)
         if m_date < start_date or m_date > end_date:
             continue
         nearest = min(date_to_xy.keys(), key=lambda dd: abs((dd - m_date).days))
         mx, my = date_to_xy[nearest]
         ly = level_y.get(lvl, 140)
-        pin_color = "#58a6ff" if kind == "app" else "#3fb950"
-        text_color = "#79c0ff" if kind == "app" else "#e6edf3"
-        anchor = "end" if mx > width - 170 else "start"
+        pin_color, text_color = KIND_STYLE.get(kind, ("#3fb950", "#e6edf3"))
+        if anchor_pref == "auto":
+            anchor = "end" if mx > width - 220 else "start"
+        else:
+            anchor = anchor_pref
+
+        est_w = len(label) * 6.85
         if anchor == "start":
-            text_x = mx + 22
             icon_x = mx + 6
+            text_x = mx + 21
         else:
             text_x = mx - 8
-            icon_x = mx - 8 - len(label) * 7.1 - 16
+            icon_x = mx - 8 - est_w - 16
+
         milestone_els.append(
             f'<line x1="{mx:.1f}" y1="{my:.1f}" x2="{mx:.1f}" y2="{ly + 8:.1f}" '
-            f'stroke="{pin_color}" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.78"/>'
+            f'stroke="{pin_color}" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.8"/>'
         )
         milestone_els.append(
             f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="4.2" fill="{pin_color}" stroke="#0d1117" stroke-width="1.8"/>'
         )
         milestone_els.append(
-            f'<rect x="{icon_x:.1f}" y="{ly - 9:.1f}" width="12" height="12" rx="3" fill="{pin_color}" opacity="0.9"/>'
+            f'<rect x="{icon_x:.1f}" y="{ly - 9:.1f}" width="11" height="11" rx="2.5" fill="{pin_color}" opacity="0.92"/>'
         )
         milestone_els.append(
             f'<text x="{text_x:.1f}" y="{ly + 1:.1f}" text-anchor="{anchor}" '
-            f'fill="{text_color}" font-size="12.5" font-weight="600" '
+            f'fill="{text_color}" font-size="12" font-weight="600" '
             f'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">{html.escape(label)}</text>'
         )
 
@@ -332,11 +374,14 @@ def render_svg(weeks: list[list[dict]], is_sample: bool = False) -> str:
   <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5">
     <text x="34" y="{height - 20}" fill="#8b949e">{caption_prefix}{date_range_label}</text>
 
-    <circle cx="{width - 216}" cy="{height - 24}" r="4" fill="#58a6ff"/>
-    <text x="{width - 206}" y="{height - 20}" fill="#8b949e">App Store</text>
+    <circle cx="{width - 310}" cy="{height - 24}" r="4" fill="#58a6ff"/>
+    <text x="{width - 300}" y="{height - 20}" fill="#8b949e">App Store</text>
+
+    <circle cx="{width - 224}" cy="{height - 24}" r="4" fill="#d29922"/>
+    <text x="{width - 214}" y="{height - 20}" fill="#8b949e">Open source</text>
 
     <circle cx="{width - 130}" cy="{height - 24}" r="4" fill="#3fb950"/>
-    <text x="{width - 120}" y="{height - 20}" fill="#8b949e">Project milestone</text>
+    <text x="{width - 120}" y="{height - 20}" fill="#8b949e">Milestone</text>
   </g>
 </svg>
 """

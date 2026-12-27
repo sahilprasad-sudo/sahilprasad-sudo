@@ -1,5 +1,3 @@
-Drop your app icon PNGs here:
+App icons in this folder:
 - matchday.png
 - sproutup.png
-- traveller.png
-- crypto.png
