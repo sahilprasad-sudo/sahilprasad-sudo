@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/timeline.svg?v=3" alt="6-month contribution and shipping timeline" width="100%">
+  <img src="assets/timeline.svg?v=4" alt="6-month contribution and shipping timeline" width="100%">
 </p>
 
 # Sahil Prasad
@@ -18,14 +18,14 @@ Open to iOS and software engineering roles · [notsahilprasad@gmail.com](mailto:
       <img src="assets/icons/matchday.png" width="56" height="56" alt="Matchday icon">
     </td>
     <td>
-      <a href="https://sahilprasad.in"><strong>Matchday</strong></a>
+      <a href="https://apps.apple.com/us/app/matchday-one-click-score/id6851380205"><strong>Matchday</strong></a>
       <img src="https://img.shields.io/badge/iOS-21262d?style=flat-square&logoColor=white" alt="iOS">
       <img src="https://img.shields.io/badge/App%20Store-1f6feb?style=flat-square&logoColor=white" alt="App Store">
       <img src="https://img.shields.io/badge/v1.1%20·%20Dec%202026-0e8a8a?style=flat-square" alt="v1.1 Dec 2026">
       <br>
       Football companion app for live fixtures, leagues, pitch tactics, watchlist, and an Ask AI match analyst powered by Gemini &amp; OpenAI.
       <br>
-      <sub><a href="https://sahilprasad.in">Website</a> · iOS 18.6+ · SwiftUI, @Observable, SportAPI, Gemini, OpenAI</sub>
+      <sub><a href="https://apps.apple.com/us/app/matchday-one-click-score/id6851380205">App Store</a> · <a href="https://sahilprasad.in">Website</a> · iOS 18.6+ · SwiftUI, @Observable, SportAPI, Gemini, OpenAI</sub>
     </td>
   </tr>
   <tr>
@@ -33,14 +33,14 @@ Open to iOS and software engineering roles · [notsahilprasad@gmail.com](mailto:
       <img src="assets/icons/sproutup.png" width="56" height="56" alt="SproutUp icon">
     </td>
     <td>
-      <a href="https://sahilprasad.in"><strong>SproutUp</strong></a>
+      <a href="https://apps.apple.com/us/app/sproutup/id6834938763"><strong>SproutUp</strong></a>
       <img src="https://img.shields.io/badge/iOS-21262d?style=flat-square&logoColor=white" alt="iOS">
       <img src="https://img.shields.io/badge/App%20Store-1f6feb?style=flat-square&logoColor=white" alt="App Store">
-      <img src="https://img.shields.io/badge/v1.0%20·%20Dec%202026-0e8a8a?style=flat-square" alt="v1.0 Dec 2026">
+      <img src="https://img.shields.io/badge/v1.1%20·%20Dec%202026-0e8a8a?style=flat-square" alt="v1.1 Dec 2026">
       <br>
       AI-powered kitchen, pantry, and social cooking app for Indian households with Hinglish input and a Swift LangChain-style AI layer.
       <br>
-      <sub>App Store · iOS 18.6+ · SwiftUI, SwiftData, FirebaseAuth, OpenAI, Gemini</sub>
+      <sub><a href="https://apps.apple.com/us/app/sproutup/id6834938763">App Store</a> · <a href="https://sahilprasad.in">Website</a> · iOS 18.6+ · SwiftUI, SwiftData, FirebaseAuth, OpenAI, Gemini</sub>
     </td>
   </tr>
 </table>

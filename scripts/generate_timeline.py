@@ -31,12 +31,12 @@ LEFT_EDGE_MILESTONE = ("← firefox-ios #25832 (opened Apr 2025 · open)", "oss"
 # kind: "app" (blue dot, App Store) | "milestone" (green dot) | "oss" (amber dot)
 # row_level: 1 (highest) .. 4 (lowest)
 MILESTONES = [
-    ("2026-10-10", "sahilprasad.in", "milestone", 2, "end"),
-    ("2026-12-01", "SproutUp init", "milestone", 5, "end"),
-    ("2026-12-15", "SproutUp v1.0", "app", 1, "end"),
-    ("2026-12-26", "Matchday v1.0", "app", 2, "end"),
-    ("2026-12-27", "Matchday v1.1 (Ask AI)", "app", 3, "end"),
-    ("2026-12-27", "IceCubesApp PR #2569", "oss", 4, "end"),
+    ("2026-10-10", "sahilprasad.in", "milestone", 3, "end"),
+    ("2026-11-12", "SproutUp v1.0", "app", 1, "end"),
+    ("2026-12-08", "SproutUp v1.1", "app", 2, "end"),
+    ("2026-12-18", "Matchday v1.0", "app", 3, "end"),
+    ("2026-12-26", "Matchday v1.1", "app", 4, "end"),
+    ("2026-12-27", "IceCubesApp PR #2569", "oss", 5, "end"),
 ]
 
 APP_COUNT_LABEL = "2 apps"
