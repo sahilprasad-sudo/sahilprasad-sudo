@@ -36,7 +36,7 @@ MILESTONES = [
     ("2026-12-08", "SproutUp v1.1", "app", 2, "end"),
     ("2026-12-18", "Matchday v1.0", "app", 3, "end"),
     ("2026-12-26", "Matchday v1.1", "app", 4, "end"),
-    ("2026-12-27", "IceCubesApp PR #2569", "oss", 5, "end"),
+    ("2026-12-27", "IceCubesApp PRs #2569, #2570", "oss", 5, "end"),
 ]
 
 APP_COUNT_LABEL = "2 apps"
