@@ -32,10 +32,11 @@ LEFT_EDGE_MILESTONE = ("← firefox-ios #25832 (opened Apr 2025 · open)", "oss"
 # row_level: 1 (highest) .. 4 (lowest)
 MILESTONES = [
     ("2026-10-10", "sahilprasad.in", "milestone", 2, "end"),
-    ("2026-12-01", "SproutUp init", "milestone", 4, "end"),
+    ("2026-12-01", "SproutUp init", "milestone", 5, "end"),
     ("2026-12-15", "SproutUp v1.0", "app", 1, "end"),
     ("2026-12-26", "Matchday v1.0", "app", 2, "end"),
     ("2026-12-27", "Matchday v1.1 (Ask AI)", "app", 3, "end"),
+    ("2026-12-27", "IceCubesApp PR #2569", "oss", 4, "end"),
 ]
 
 APP_COUNT_LABEL = "2 apps"
@@ -283,7 +284,7 @@ def render_svg(weeks: list[list[dict]], is_sample: bool = False) -> str:
     end_date = all_days[-1]["date"]
 
     width = 960
-    height = 568
+    height = 594
     pad_x = 46
     grid_w = width - 2 * pad_x
     num_weeks = len(weeks)
@@ -292,12 +293,12 @@ def render_svg(weeks: list[list[dict]], is_sample: bool = False) -> str:
     # Center the heatmap horizontally if cells are capped
     total_grid_w = num_weeks * cell + (num_weeks - 1) * gap
     grid_x0 = (width - total_grid_w) / 2.0
-    grid_top = 304
+    grid_top = 330
 
     weekly_totals = [sum(d["count"] for d in w) for w in weeks]
     max_w = max(weekly_totals) if weekly_totals and max(weekly_totals) > 0 else 1
-    chart_bottom = 282
-    chart_top_max = 186
+    chart_bottom = 308
+    chart_top_max = 220
 
     pts: list[tuple[float, float]] = []
     date_to_xy: dict[dt.date, tuple[float, float]] = {}
@@ -368,7 +369,7 @@ def render_svg(weeks: list[list[dict]], is_sample: bool = False) -> str:
             f'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">{html.escape(lbl)}</text>'
         )
 
-    level_y = {1: 104, 2: 132, 3: 160, 4: 188}
+    level_y = {1: 98, 2: 124, 3: 150, 4: 176, 5: 202}
     for date_str, label, kind, lvl, anchor_pref in MILESTONES:
         m_date = dt.date.fromisoformat(date_str)
         if m_date < start_date or m_date > end_date:

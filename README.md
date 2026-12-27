@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/timeline.svg?v=2" alt="12-month contribution and shipping timeline" width="100%">
+  <img src="assets/timeline.svg?v=3" alt="6-month contribution and shipping timeline" width="100%">
 </p>
 
 # Sahil Prasad
@@ -47,4 +47,5 @@ Open to iOS and software engineering roles · [notsahilprasad@gmail.com](mailto:
 
 ## Open source contributions
 
+- [Dimillian/IceCubesApp](https://github.com/Dimillian/IceCubesApp): 1 open PR ([#2569](https://github.com/Dimillian/IceCubesApp/pull/2569), Dec 27, 2026) fixing issue [#2539](https://github.com/Dimillian/IceCubesApp/issues/2539) — updates `Tag.totalAccounts` to use the highest single-day participant count instead of summing daily counts across the 7-day history.
 - [mozilla-mobile/firefox-ios](https://github.com/mozilla-mobile/firefox-ios): working on issue [#25832](https://github.com/mozilla-mobile/firefox-ios/issues/25832) (open, opened Apr 4, 2025) — fixing the Sync and save data button background display in Tab Tray UI experiments when the font size is set to max (`access`, `Contributor OK`).
