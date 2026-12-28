@@ -51,3 +51,21 @@ Open to iOS and software engineering roles · [notsahilprasad@gmail.com](mailto:
   - PR [#2570](https://github.com/Dimillian/IceCubesApp/pull/2570) (Dec 28, 2026) closing [#2545](https://github.com/Dimillian/IceCubesApp/issues/2545) — adds a Content Settings toggle (off by default) to show ALT text as a 2-line caption under single-attachment, non-sensitive images.
   - PR [#2569](https://github.com/Dimillian/IceCubesApp/pull/2569) (Dec 27, 2026) fixing [#2539](https://github.com/Dimillian/IceCubesApp/issues/2539) — updates `Tag.totalAccounts` to use the highest single-day participant count instead of summing daily counts across the 7-day history.
 - [mozilla-mobile/firefox-ios](https://github.com/mozilla-mobile/firefox-ios): working on issue [#25832](https://github.com/mozilla-mobile/firefox-ios/issues/25832) (open, opened Apr 4, 2025) — fixing the Sync and save data button background display in Tab Tray UI experiments when the font size is set to max (`access`, `Contributor OK`).
+
+## Also built
+
+<table>
+  <tr>
+    <td width="76" align="center" valign="middle">
+      <img src="assets/icons/projecte.png" width="56" height="56" alt="ProjectE icon">
+    </td>
+    <td>
+      <strong>ProjectE</strong>
+      <img src="https://img.shields.io/badge/iOS-21262d?style=flat-square&logoColor=white" alt="iOS">
+      <code>In Development</code>
+      <code>Started Dec 2026</code>
+      <br>
+      Gamified GK, short news, AI tutor, and monthly ranks.
+    </td>
+  </tr>
+</table>
