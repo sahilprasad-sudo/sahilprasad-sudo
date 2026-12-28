@@ -52,7 +52,7 @@ Open to iOS and software engineering roles · [notsahilprasad@gmail.com](mailto:
   - PR [#2569](https://github.com/Dimillian/IceCubesApp/pull/2569) (Dec 27, 2026) fixing [#2539](https://github.com/Dimillian/IceCubesApp/issues/2539) — updates `Tag.totalAccounts` to use the highest single-day participant count instead of summing daily counts across the 7-day history.
 - [mozilla-mobile/firefox-ios](https://github.com/mozilla-mobile/firefox-ios): working on issue [#25832](https://github.com/mozilla-mobile/firefox-ios/issues/25832) (open, opened Apr 4, 2025) — fixing the Sync and save data button background display in Tab Tray UI experiments when the font size is set to max (`access`, `Contributor OK`).
 
-## Also built
+## Currently building
 
 <table>
   <tr>
@@ -62,8 +62,8 @@ Open to iOS and software engineering roles · [notsahilprasad@gmail.com](mailto:
     <td>
       <strong>ProjectE</strong>
       <img src="https://img.shields.io/badge/iOS-21262d?style=flat-square&logoColor=white" alt="iOS">
-      <code>In Development</code>
-      <code>Started Dec 2026</code>
+      <img src="assets/badges/in-development.svg" height="20" alt="In Development">
+      <img src="assets/badges/started-dec-2026.svg" height="20" alt="Started Dec 2026">
       <br>
       Gamified GK, short news, AI tutor, and monthly ranks.
     </td>
