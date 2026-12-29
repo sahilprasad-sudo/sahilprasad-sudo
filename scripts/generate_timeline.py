@@ -89,7 +89,7 @@ def fetch_real_calendar() -> list[list[dict]]:
         raise RuntimeError("GITHUB_TOKEN is not set. Run with --sample for a preview.")
 
     today = dt.date.today()
-    start = today - dt.timedelta(days=182)  # past 6 months
+    start = today - dt.timedelta(days=190)  # past ~6 months (captures late June boundary)
     payload = json.dumps(
         {
             "query": GRAPHQL_QUERY,
