@@ -25,7 +25,7 @@ Open to iOS and software engineering roles · [notsahilprasad@gmail.com](mailto:
       <br>
       Football companion app for live fixtures, leagues, pitch tactics, watchlist, and an Ask AI match analyst powered by Gemini &amp; OpenAI.
       <br>
-      <sub><a href="https://apps.apple.com/us/app/matchday-one-click-score/id6851380205">App Store</a> · <a href="https://sahilprasad.in">Website</a> · iOS 18.6+ · SwiftUI, @Observable, SportAPI, Gemini, OpenAI</sub>
+      <sub><a href="https://apps.apple.com/us/app/matchday-one-click-score/id6851380205">App Store</a> · <a href="https://github.com/sahilprasad-sudo/Matchday-One-Click-Score">GitHub Repo</a> · iOS 18.6+ · SwiftUI, @Observable, SportAPI, Gemini, OpenAI</sub>
     </td>
   </tr>
   <tr>
@@ -40,7 +40,7 @@ Open to iOS and software engineering roles · [notsahilprasad@gmail.com](mailto:
       <br>
       AI-powered kitchen, pantry, and social cooking app for Indian households with Hinglish input and a Swift LangChain-style AI layer.
       <br>
-      <sub><a href="https://apps.apple.com/us/app/sproutup/id6834938763">App Store</a> · <a href="https://sahilprasad.in">Website</a> · iOS 18.6+ · SwiftUI, SwiftData, FirebaseAuth, OpenAI, Gemini</sub>
+      <sub><a href="https://apps.apple.com/us/app/sproutup/id6834938763">App Store</a> · <a href="https://github.com/sahilprasad-sudo/SproutUp-Indian-Pantry-App">GitHub Repo</a> · iOS 18.6+ · SwiftUI, SwiftData, FirebaseAuth, OpenAI, Gemini</sub>
     </td>
   </tr>
 </table>
